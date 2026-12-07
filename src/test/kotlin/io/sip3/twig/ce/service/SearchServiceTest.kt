@@ -72,6 +72,9 @@ class SearchServiceTest {
         assertEquals(Filters.eq("string", "value"), service.filter("sip.string=value"))
         assertEquals(Filters.ne("string", "value"), service.filter("sip.string!=value"))
         assertEquals(Filters.regex("string", "value"), service.filter("sip.string=~value"))
+        assertEquals(Filters.eq("string", "Alice_<sip:alice@example.com>"), service.filter("sip.string=Alice_<sip:alice@example.com>"))
+        assertEquals(Filters.eq("string", "a!=b"), service.filter("sip.string=a!=b"))
+        assertEquals(Filters.ne("string", "a>b"), service.filter("sip.string!=a>b"))
 
         // Number filters
         assertEquals(Filters.eq("number", 1.0), service.filter("sip.number=1"))
@@ -87,6 +90,7 @@ class SearchServiceTest {
         assertEquals(Filters.lt("prefix.number", 1.0), service.filter("sip.number<1") { "prefix.$it" })
         assertEquals(Filters.regex("prefix.string", "value"), service.filter("sip.string=~value") { "prefix.$it" })
         assertEquals(Filters.eq("prefix.number", 1.0), service.filter("sip.number=1") { "prefix.$it" })
+        assertEquals(Filters.regex("prefix.string", "^<.*>$"), service.filter("sip.string=~^<.*>$") { "prefix.$it" })
     }
 }
 
