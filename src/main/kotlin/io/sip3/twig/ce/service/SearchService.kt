@@ -28,6 +28,12 @@ import org.springframework.beans.factory.annotation.Autowired
 
 abstract class SearchService {
 
+    private companion object {
+
+        val OPERATORS = listOf("!=", "=~", ">", "<", "=")
+        val OPERATOR_REGEX = Regex(OPERATORS.joinToString("|"))
+    }
+
     @Autowired
     protected lateinit var attributeService: AttributeService
 
@@ -37,20 +43,22 @@ abstract class SearchService {
     abstract fun search(request: SearchRequest): Iterator<SearchResponse>
 
     fun filter(expression: String, transform: ((String) -> String)? = null): Bson {
-        return when {
-            expression.contains("!=") -> filter(expression, "!=") { field, value ->
+        val operator = OPERATOR_REGEX.find(expression)?.value
+
+        return when (operator) {
+            "!=" -> filter(expression, operator) { field, value ->
                 ne(transform?.invoke(field) ?: field, value)
             }
 
-            expression.contains(">") -> filter(expression, ">") { field, value ->
+            ">" -> filter(expression, operator) { field, value ->
                 gt(transform?.invoke(field) ?: field, value)
             }
 
-            expression.contains("<") -> filter(expression, "<") { field, value ->
+            "<" -> filter(expression, operator) { field, value ->
                 lt(transform?.invoke(field) ?: field, value)
             }
 
-            expression.contains("=~") -> filter(expression, "=~") { field, value ->
+            "=~" -> filter(expression, operator) { field, value ->
                 if (value is String) {
                     regex(transform?.invoke(field) ?: field, value)
                 } else {
@@ -58,7 +66,7 @@ abstract class SearchService {
                 }
             }
 
-            expression.contains("=") -> filter(expression, "=") { field, value ->
+            "=" -> filter(expression, operator) { field, value ->
                 eq(transform?.invoke(field) ?: field, value)
             }
 
