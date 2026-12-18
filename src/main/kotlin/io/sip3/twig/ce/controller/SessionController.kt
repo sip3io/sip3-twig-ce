@@ -272,6 +272,25 @@ class SessionController {
         }
     }
 
+    @PostMapping("/wav/dub", consumes = [MediaType.APPLICATION_JSON_VALUE], produces = ["audio/wav"])
+    fun dubbedWav(
+        @RequestBody req: SessionRequest,
+        @RequestParam(name = "source", defaultValue = "dubbed") source: String,
+        response: HttpServletResponse
+    ) {
+        require(req.method?.firstOrNull() == "INVITE") { "method" }
+        val files = getSessionService(req).dubbedWav(req, source)
+        when {
+            files == null -> response.sendError(HttpStatus.NOT_FOUND.value())
+            files.isEmpty() -> response.status = HttpStatus.NO_CONTENT.value()
+            files.size > 1 -> response.sendError(HttpStatus.NOT_ACCEPTABLE.value(), "Multiple RTP streams matched")
+            else -> {
+                response.setContentLength(files.single().content.size)
+                writeWav(files, response)
+            }
+        }
+    }
+
     private fun writeMultipartWav(files: List<WavFile>, response: HttpServletResponse) {
         val parts = LinkedMultiValueMap<String, Any>()
         files.forEach { file ->
