@@ -21,7 +21,7 @@ import jakarta.servlet.http.HttpServletResponse
 
 interface WavHandler {
 
-    fun wav(req: SessionRequest, accept: String?, response: HttpServletResponse)
+    fun wav(req: SessionRequest, mix: Boolean, accept: String?, response: HttpServletResponse)
 
     fun dubbedWav(
         req: SessionRequest,

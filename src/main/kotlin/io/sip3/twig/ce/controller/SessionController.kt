@@ -233,9 +233,10 @@ class SessionController {
     fun wav(
         @RequestBody req: SessionRequest,
         @RequestHeader(value = HttpHeaders.ACCEPT, required = false) accept: String?,
-        response: HttpServletResponse
+        response: HttpServletResponse,
+        @RequestParam(name = "mix", defaultValue = "false") mix: Boolean = false
     ) {
-        wavHandler.wav(req, accept, response)
+        wavHandler.wav(req, mix, accept, response)
     }
 
     @PostMapping("/wav/dub", params = ["!mix"], consumes = [MediaType.APPLICATION_JSON_VALUE], produces = ["audio/wav"])

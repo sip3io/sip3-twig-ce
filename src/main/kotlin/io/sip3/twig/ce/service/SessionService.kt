@@ -189,6 +189,8 @@ abstract class SessionService {
         throw UnsupportedOperationException("Dubbed WAV is not supported in CE version")
     }
 
+    open fun wav(req: SessionRequest, mix: Boolean): List<WavFile> = wav(req)
+
     open fun wav(req: SessionRequest): List<WavFile> {
         throw UnsupportedOperationException("WAV export is not supported in CE version")
     }

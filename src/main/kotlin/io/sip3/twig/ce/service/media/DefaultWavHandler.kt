@@ -23,7 +23,7 @@ import org.springframework.stereotype.Component
 @Component
 class DefaultWavHandler : WavHandler {
 
-    override fun wav(req: SessionRequest, accept: String?, response: HttpServletResponse) {
+    override fun wav(req: SessionRequest, mix: Boolean, accept: String?, response: HttpServletResponse) {
         throw UnsupportedOperationException("WAV export is not supported in CE version")
     }
 
