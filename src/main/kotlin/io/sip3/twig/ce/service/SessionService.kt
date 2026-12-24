@@ -182,6 +182,10 @@ abstract class SessionService {
     }
 
     open fun dubbedWav(req: SessionRequest, source: String): List<WavFile> {
+        return dubbedWav(req, source, mix = false)
+    }
+
+    open fun dubbedWav(req: SessionRequest, source: String, mix: Boolean = false): List<WavFile> {
         throw UnsupportedOperationException("Dubbed WAV is not supported in CE version")
     }
 
