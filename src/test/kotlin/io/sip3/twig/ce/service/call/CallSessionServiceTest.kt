@@ -21,6 +21,7 @@ import io.sip3.twig.ce.MockitoExtension.any
 import io.sip3.twig.ce.domain.SessionRequest
 import io.sip3.twig.ce.mongo.MongoClient
 import org.junit.jupiter.api.AfterEach
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
@@ -39,6 +40,16 @@ class CallSessionServiceTest {
 
     @Autowired
     private lateinit var service: CallSessionService
+
+    @Test
+    fun `WAV export is not supported in CE version`() {
+        val request = SessionRequest(method = listOf("INVITE"))
+        val error = assertThrows<UnsupportedOperationException> { service.wav(request) }
+        assertEquals("WAV export is not supported in CE version", error.message)
+        assertThrows<UnsupportedOperationException> { service.wav(request, mix = true) }
+        assertThrows<UnsupportedOperationException> { service.dubbedWav(request, "tone") }
+        assertThrows<UnsupportedOperationException> { service.dubbedWav(request, "tone", mix = true) }
+    }
 
     @Test
     fun `Validate 'findInRawBySessionRequest()' method`() {

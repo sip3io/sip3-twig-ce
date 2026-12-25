@@ -25,7 +25,6 @@ import io.pkts.buffer.Buffers
 import io.pkts.frame.PcapGlobalHeader
 import io.pkts.packet.PacketFactory
 import io.sip3.twig.ce.domain.SessionRequest
-import io.sip3.twig.ce.domain.WavFile
 import io.sip3.twig.ce.mongo.MongoClient
 import io.sip3.twig.ce.service.host.HostService
 import io.sip3.twig.ce.util.*
@@ -179,20 +178,6 @@ abstract class SessionService {
         }
 
         return os
-    }
-
-    open fun dubbedWav(req: SessionRequest, source: String): List<WavFile> {
-        return dubbedWav(req, source, mix = false)
-    }
-
-    open fun dubbedWav(req: SessionRequest, source: String, mix: Boolean = false): List<WavFile> {
-        throw UnsupportedOperationException("Dubbed WAV is not supported in CE version")
-    }
-
-    open fun wav(req: SessionRequest, mix: Boolean): List<WavFile> = wav(req)
-
-    open fun wav(req: SessionRequest): List<WavFile> {
-        throw UnsupportedOperationException("WAV export is not supported in CE version")
     }
 
     open fun stash(req: SessionRequest) {

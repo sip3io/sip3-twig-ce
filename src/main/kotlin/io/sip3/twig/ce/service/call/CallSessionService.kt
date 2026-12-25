@@ -18,6 +18,7 @@ package io.sip3.twig.ce.service.call
 
 import com.mongodb.client.model.Filters.*
 import io.sip3.twig.ce.domain.SessionRequest
+import io.sip3.twig.ce.domain.WavFile
 import io.sip3.twig.ce.service.SessionService
 import io.sip3.twig.ce.util.map
 import io.sip3.twig.ce.util.merge
@@ -31,6 +32,14 @@ open class CallSessionService : SessionService() {
 
     @Value("\${session.call.termination-timeout:\${session.call.termination_timeout:10000}}")
     protected val terminationTimeout: Long = 10000
+
+    open fun wav(req: SessionRequest, mix: Boolean = false): List<WavFile> {
+        throw UnsupportedOperationException("WAV export is not supported in CE version")
+    }
+
+    open fun dubbedWav(req: SessionRequest, source: String, mix: Boolean = false): List<WavFile> {
+        throw UnsupportedOperationException("Dubbed WAV is not supported in CE version")
+    }
 
     override fun findInRawBySessionRequest(req: SessionRequest): Iterator<Document> {
         requireNotNull(req.createdAt) { "created_at" }
